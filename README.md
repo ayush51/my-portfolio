@@ -21,3 +21,7 @@ All portfolio content (experience, projects, skills) lives in [`src/data/resume.
 - `src/components/`, client components (nav, scroll/pointer effects, typewriter)
 - `src/data/resume.ts`, content
 - `public/Ayush_Aggarwal_Resume.pdf`, downloadable resume
+
+## License
+
+The source code is MIT licensed, see [LICENSE](LICENSE). The license does not cover personal content: my photo, resume, biography and project screenshots.
