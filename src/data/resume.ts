@@ -181,6 +181,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "InterviewMentor AI",
+    badge: "Live",
+    description:
+      "Coding interview practice with an AI interviewer that coaches without handing over the answer: live tips as you type, hints, and line-by-line review.",
+    highlights: [
+      "Reviews trace the examples through your code, after a faster setting passed a solution that reused the same element twice.",
+      "The API key stays in one serverless function with structured JSON output, a fallback model and request limits.",
+      "Rebuilt from a four-person Virginia Tech capstone.",
+    ],
+    tech: ["React", "Vite", "CodeMirror", "Gemini API", "Vercel Functions"],
+    link: "https://interview-mentor-ai-five.vercel.app",
+    repo: "https://github.com/ayush51/interview-mentor-ai",
+    glyph: "05",
+    shotKind: "desktop",
+    shots: [
+      { src: "/projects/interview-mentor/review.jpg", alt: "InterviewMentor AI line-by-line review of a Two Sum solution", w: 1200, h: 750 },
+      { src: "/projects/interview-mentor/live-tip.jpg", alt: "InterviewMentor AI live tip pointing out a missing colon", w: 1200, h: 750 },
+    ],
+  },
+  {
     title: "SideQuest",
     badge: "Live",
     description:
@@ -192,7 +212,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Supabase", "Tailwind", "shadcn/ui", "Motion"],
     link: "https://sidequestdmv.vercel.app",
     repo: "https://github.com/ayush51/sidequest",
-    glyph: "05",
+    glyph: "06",
     shotKind: "phone",
     shots: [
       { src: "/projects/sidequest/today.jpg", alt: "SideQuest daily quest card with XP and streak", w: 520, h: 1124 },
@@ -212,7 +232,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "Gemini API", "Supabase", "Web Push", "Vercel"],
     link: "https://drink-tracker-lime.vercel.app",
     repo: "https://github.com/ayush51/drink-tracker",
-    glyph: "06",
+    glyph: "07",
     shotKind: "phone",
     shots: [
       { src: "/projects/sip/home.jpg", alt: "Sip Happens dashboard with daily limit and streaks", w: 520, h: 1124 },
@@ -231,7 +251,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "GitHub Actions", "Cloudflare Workers", "REST APIs"],
     repo: "https://github.com/ayush51/premarket-briefing",
-    glyph: "07",
+    glyph: "08",
   },
   {
     title: "Automated Lecture Generation",
@@ -241,7 +261,7 @@ export const projects: Project[] = [
     highlights: [],
     tech: ["Python", "LLMs", "NLP"],
     repo: "https://github.com/ayush51/EducatorAlly-AutomatedLectureGenerator",
-    glyph: "08",
+    glyph: "09",
   },
 ];
 
