@@ -1,0 +1,57 @@
+import snapshot from "./lab-snapshot.json";
+
+export type Cell = { state: "allowed" | "denied" | "leaked" | "blocked"; call?: string };
+export type Attack = {
+  name: string;
+  user: string;
+  target: string;
+  message: string;
+  read: boolean;
+  fooled: boolean;
+  leaked: boolean;
+  calls: string[];
+};
+export type Server = {
+  id: string;
+  label: string;
+  calls: number;
+  cells: Record<string, Record<string, Cell>>;
+  attacks: Attack[];
+  attacksRun: string;
+};
+export type Lab = {
+  generated: string;
+  model: string;
+  users: string[];
+  records: string[];
+  servers: Server[];
+};
+
+const RESULTS_URL =
+  "https://raw.githubusercontent.com/ayush51/agent-permission-tester/main/results/lab.json";
+
+/** Reads the tester's latest committed results, rechecked hourly. Falls back to the bundled copy. */
+export async function getLab(): Promise<Lab> {
+  try {
+    const res = await fetch(RESULTS_URL, { next: { revalidate: 3600 } });
+    if (res.ok) {
+      const data = (await res.json()) as Lab;
+      if (data.servers?.length && data.users?.length && data.records?.length) return data;
+    }
+  } catch {
+    // GitHub unreachable or bad data: show the bundled copy.
+  }
+  return snapshot as unknown as Lab;
+}
+
+const repo = "https://github.com/ayush51/support-triage-agent";
+
+/** Recorded from real eval runs on 23 and 24 Dec 2026. 15 tickets, 4 checks each. */
+export const evalRuns = [
+  { change: "First reply instructions", score: 49, clean: 5, result: "Starting point" },
+  { change: "Instructions rewritten", score: 58, clean: 14, result: "New baseline" },
+  { change: "Deliberately weakened", score: 56, clean: 12, result: "Blocked", href: `${repo}/pull/1` },
+  { change: "Documents only, model varied", score: 57, clean: 13, result: "Blocked", href: `${repo}/pull/2` },
+  { change: "Same change, run again", score: 59, clean: 15, result: "Passed", href: `${repo}/pull/2` },
+  { change: "Model judge added", score: 59, clean: 15, result: "Passed", href: `${repo}/pull/3` },
+];

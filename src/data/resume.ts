@@ -102,6 +102,7 @@ export type Project = {
   tech: string[];
   link?: string; // live site
   repo?: string; // omit for private repos
+  results?: string; // page on this site showing test results
   badge: string;
   glyph: string;  // mono glyph shown when there are no screenshots
   shots?: { src: string; alt: string; w: number; h: number }[];
@@ -121,6 +122,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "MCP", "Gemini API", "pytest", "GitHub Actions"],
     repo: "https://github.com/ayush51/agent-permission-tester",
+    results: "/lab",
     glyph: "01",
   },
   {
@@ -134,6 +136,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "MCP", "Gemini API", "SQLite", "GitHub Actions"],
     repo: "https://github.com/ayush51/support-triage-agent",
+    results: "/lab",
     glyph: "02",
   },
   {

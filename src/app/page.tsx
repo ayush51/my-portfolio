@@ -295,11 +295,16 @@ export default function Home() {
                       <Chip key={t}>{t}</Chip>
                     ))}
                   </div>
-                  {(p.link || p.repo) && (
+                  {(p.link || p.repo || p.results) && (
                     <div className="mt-6 flex gap-5 text-sm">
                       {p.link && (
                         <a href={p.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-soft">
                           Live site {arrowIcon}
+                        </a>
+                      )}
+                      {p.results && (
+                        <a href={p.results} className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-soft">
+                          Test results {arrowIcon}
                         </a>
                       )}
                       {p.repo && (
