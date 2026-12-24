@@ -36,7 +36,9 @@ const RESULTS_URL =
 /** Reads the tester's latest committed results, rechecked hourly. Falls back to the bundled copy. */
 export async function getLab(): Promise<Lab> {
   try {
-    const res = await fetch(RESULTS_URL, { next: { revalidate: 3600 } });
+    // The commit in the URL stops a new deploy reusing the copy cached by an older one.
+    const url = `${RESULTS_URL}?v=${process.env.VERCEL_GIT_COMMIT_SHA ?? "local"}`;
+    const res = await fetch(url, { next: { revalidate: 3600 } });
     if (res.ok) {
       const data = (await res.json()) as Lab;
       if (data.grids?.[""] && data.bugs?.length && data.servers?.length) return data;
