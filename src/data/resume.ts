@@ -110,6 +110,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "MCP Permission Tester",
+    badge: "Open source",
+    description:
+      "Tests whether an AI agent's tools let one user see another user's data. It calls every read-only tool as every user and reports leaks and wrongly blocked access.",
+    highlights: [
+      "Each private record carries a unique marker, so a leak is an exact match and needs no AI judge.",
+      "Checked against the official MCP filesystem server: traversal, symlink and look-alike folder attempts did not get through.",
+      "In one small run, injected instructions fooled the model 6 of 6 times, and correct server permissions leaked nothing.",
+    ],
+    tech: ["Python", "MCP", "Gemini API", "pytest", "GitHub Actions"],
+    repo: "https://github.com/ayush51/agent-permission-tester",
+    glyph: "01",
+  },
+  {
+    title: "Support Triage Agent",
+    badge: "Open source",
+    description:
+      "MCP agent that reads support tickets and proposes changes. It has no tool that writes: a person approves every change.",
+    highlights: [
+      "Evals run on every pull request, using a phrase check and a model judge, and block the merge if results get worse.",
+      "A prompt revision cut replies with false claims from 10 of 15 to 1 of 15 on a small test set.",
+    ],
+    tech: ["Python", "MCP", "Gemini API", "SQLite", "GitHub Actions"],
+    repo: "https://github.com/ayush51/support-triage-agent",
+    glyph: "02",
+  },
+  {
     title: "The Couch",
     badge: "Live · Invite-only",
     description:
@@ -122,7 +149,7 @@ export const projects: Project[] = [
     tech: ["Next.js 16", "TypeScript", "Supabase", "Postgres RLS", "Web Push", "Playwright"],
     link: "https://roomies-vert.vercel.app",
     repo: "https://github.com/ayush51/social-rommies-hub",
-    glyph: "01",
+    glyph: "03",
     shotKind: "phone",
     shots: [
       { src: "/projects/couch/chat.jpg", alt: "The Couch group chat with reactions", w: 520, h: 885 },
@@ -143,7 +170,7 @@ export const projects: Project[] = [
     tech: ["Next.js 15", "TypeScript", "Prisma", "Postgres", "SEC EDGAR", "shadcn/ui"],
     link: "https://thesistrack-eight.vercel.app",
     repo: "https://github.com/ayush51/stocklens",
-    glyph: "02",
+    glyph: "04",
     shotKind: "desktop",
     shots: [
       { src: "/projects/stocklens/thesis.jpg", alt: "StockLens investment thesis page for a company", w: 1200, h: 750 },
@@ -162,7 +189,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Supabase", "Tailwind", "shadcn/ui", "Motion"],
     link: "https://sidequestdmv.vercel.app",
     repo: "https://github.com/ayush51/sidequest",
-    glyph: "03",
+    glyph: "05",
     shotKind: "phone",
     shots: [
       { src: "/projects/sidequest/today.jpg", alt: "SideQuest daily quest card with XP and streak", w: 520, h: 1124 },
@@ -182,7 +209,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "Gemini API", "Supabase", "Web Push", "Vercel"],
     link: "https://drink-tracker-lime.vercel.app",
     repo: "https://github.com/ayush51/drink-tracker",
-    glyph: "04",
+    glyph: "06",
     shotKind: "phone",
     shots: [
       { src: "/projects/sip/home.jpg", alt: "Sip Happens dashboard with daily limit and streaks", w: 520, h: 1124 },
@@ -201,7 +228,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "GitHub Actions", "Cloudflare Workers", "REST APIs"],
     repo: "https://github.com/ayush51/premarket-briefing",
-    glyph: "05",
+    glyph: "07",
   },
   {
     title: "Automated Lecture Generation",
@@ -211,7 +238,7 @@ export const projects: Project[] = [
     highlights: [],
     tech: ["Python", "LLMs", "NLP"],
     repo: "https://github.com/ayush51/EducatorAlly-AutomatedLectureGenerator",
-    glyph: "06",
+    glyph: "08",
   },
 ];
 
