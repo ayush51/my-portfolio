@@ -33,20 +33,24 @@ export type Lab = {
 const RESULTS_URL =
   "https://raw.githubusercontent.com/ayush51/agent-permission-tester/main/results/lab.json";
 
-/** Reads the tester's latest committed results, rechecked hourly. Falls back to the bundled copy. */
+/**
+ * The tester's latest committed results, rechecked hourly. The bundled copy wins when it is newer,
+ * because GitHub and the fetch cache can both lag behind a push.
+ */
 export async function getLab(): Promise<Lab> {
+  const bundled = snapshot as unknown as Lab;
   try {
-    // The commit in the URL stops a new deploy reusing the copy cached by an older one.
-    const url = `${RESULTS_URL}?v=${process.env.VERCEL_GIT_COMMIT_SHA ?? "local"}`;
-    const res = await fetch(url, { next: { revalidate: 3600 } });
+    const res = await fetch(RESULTS_URL, { next: { revalidate: 3600 } });
     if (res.ok) {
       const data = (await res.json()) as Lab;
-      if (data.grids?.[""] && data.bugs?.length && data.servers?.length) return data;
+      const usable = data.grids?.[""] && data.bugs?.length && data.servers?.length;
+      // "generated" is an ISO timestamp, so string order is time order.
+      if (usable && data.generated > bundled.generated) return data;
     }
   } catch {
     // GitHub unreachable or bad data: show the bundled copy.
   }
-  return snapshot as unknown as Lab;
+  return bundled;
 }
 
 const repo = "https://github.com/ayush51/support-triage-agent";

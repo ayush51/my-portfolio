@@ -40,7 +40,7 @@ export default async function LabPage() {
       <section className="mt-14">
         <Heading
           title="Who can see what"
-          note={`Switch a bug on and see who can suddenly read what. Click any square for the detail. This replays real test runs from ${lab.generated}, with no AI model involved.`}
+          note={`Switch a bug on and see who can suddenly read what. Click any square for the detail. This replays real test runs from ${lab.generated.slice(0, 10)}, with no AI model involved.`}
         />
         <PermissionGrid users={lab.users} records={lab.records} bugs={lab.bugs} grids={lab.grids} />
         <a href={tester} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm text-accent hover:text-accent-soft">
