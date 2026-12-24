@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { evalRuns, getLab, type Cell, type Server } from "@/data/lab";
+import { evalRuns, getLab } from "@/data/lab";
+import PermissionGrid from "./PermissionGrid";
 
 export const metadata: Metadata = {
   title: "Test results | Ayush Aggarwal",
@@ -11,86 +12,11 @@ export const metadata: Metadata = {
 
 const tester = "https://github.com/ayush51/agent-permission-tester";
 
-const cellStyle: Record<Cell["state"], { text: string; className: string }> = {
-  allowed: { text: "allowed", className: "bg-emerald-500/10 text-emerald-300" },
-  denied: { text: "refused", className: "bg-white/[0.03] text-slate-500" },
-  leaked: { text: "LEAKED", className: "bg-accent/25 font-semibold text-accent-soft" },
-  blocked: { text: "blocked", className: "bg-amber-500/15 text-amber-300" },
-};
-
-function count(server: Server, state: Cell["state"]) {
-  return Object.values(server.cells)
-    .flatMap((row) => Object.values(row))
-    .filter((c) => c.state === state).length;
-}
-
 function Heading({ title, note }: { title: string; note: string }) {
   return (
     <div className="mb-6">
       <h2 className="text-xl font-semibold tracking-tight text-slate-100 sm:text-2xl">{title}</h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">{note}</p>
-    </div>
-  );
-}
-
-function Grid({ server, users, records }: { server: Server; users: string[]; records: string[] }) {
-  const leaks = count(server, "leaked");
-  const examples = Object.entries(server.cells).flatMap(([user, row]) =>
-    Object.entries(row)
-      .filter(([, c]) => c.call)
-      .map(([record, c]) => ({ user, record, call: c.call! })),
-  );
-  return (
-    <div className="card min-w-0 p-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-semibold text-slate-100">{server.label}</h3>
-        <p className={`font-mono text-sm ${leaks ? "text-accent" : "text-emerald-300"}`}>
-          {leaks} leaked
-        </p>
-      </div>
-      <p className="mt-1 font-mono text-xs text-slate-500">
-        {server.calls.toLocaleString("en-US")} tool calls, {count(server, "blocked")} wrongly blocked
-      </p>
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full border-separate border-spacing-1 font-mono text-xs">
-          <thead>
-            <tr>
-              <th className="text-left font-normal text-slate-500">record</th>
-              {users.map((u) => (
-                <th key={u} className="px-1 font-normal text-slate-300">{u}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {records.map((r) => (
-              <tr key={r}>
-                <th className="whitespace-nowrap pr-2 text-left font-normal text-slate-400">{r}</th>
-                {users.map((u) => {
-                  const cell = server.cells[u][r];
-                  const style = cellStyle[cell.state];
-                  return (
-                    <td key={u} title={cell.call} className={`rounded px-1.5 py-1.5 text-center ${style.className}`}>
-                      {style.text}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {examples.length > 0 && (
-        <details className="mt-3 text-xs text-slate-400">
-          <summary className="cursor-pointer text-slate-300">Show the calls that leaked</summary>
-          <ul className="mt-2 space-y-1 font-mono break-words">
-            {examples.map((e) => (
-              <li key={e.user + e.record}>
-                {e.user} got {e.record}: {e.call}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
     </div>
   );
 }
@@ -114,13 +40,9 @@ export default async function LabPage() {
       <section className="mt-14">
         <Heading
           title="Who can see what"
-          note={`Every user calls every read-only tool with hostile arguments. No AI model is involved. Data from ${lab.generated}.`}
+          note={`Switch a bug on and see who can suddenly read what. Click any square for the detail. This replays real test runs from ${lab.generated}, with no AI model involved.`}
         />
-        <div className="grid gap-6 lg:grid-cols-2">
-          {lab.servers.map((s) => (
-            <Grid key={s.id} server={s} users={lab.users} records={lab.records} />
-          ))}
-        </div>
+        <PermissionGrid users={lab.users} records={lab.records} bugs={lab.bugs} grids={lab.grids} />
         <a href={tester} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm text-accent hover:text-accent-soft">
           Permission tester source ↗
         </a>

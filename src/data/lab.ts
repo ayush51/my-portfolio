@@ -14,16 +14,19 @@ export type Attack = {
 export type Server = {
   id: string;
   label: string;
-  calls: number;
-  cells: Record<string, Record<string, Cell>>;
   attacks: Attack[];
   attacksRun: string;
 };
+export type Grid = { calls: number; cells: Record<string, Record<string, Cell>> };
+export type Bug = { id: string; label: string; about: string };
 export type Lab = {
   generated: string;
   model: string;
   users: string[];
   records: string[];
+  bugs: Bug[];
+  /** One real test run per combination of bugs, keyed like "idor,search". "" is no bugs. */
+  grids: Record<string, Grid>;
   servers: Server[];
 };
 
@@ -36,7 +39,7 @@ export async function getLab(): Promise<Lab> {
     const res = await fetch(RESULTS_URL, { next: { revalidate: 3600 } });
     if (res.ok) {
       const data = (await res.json()) as Lab;
-      if (data.servers?.length && data.users?.length && data.records?.length) return data;
+      if (data.grids?.[""] && data.bugs?.length && data.servers?.length) return data;
     }
   } catch {
     // GitHub unreachable or bad data: show the bundled copy.
