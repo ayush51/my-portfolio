@@ -103,6 +103,7 @@ export type Project = {
   link?: string; // live site
   repo?: string; // omit for private repos
   results?: string; // page on this site showing test results
+  resultsLabel?: string; // link text for results, default "Test results"
   badge: string;
   glyph: string;  // mono glyph shown when there are no screenshots
   shots?: { src: string; alt: string; w: number; h: number }[];
@@ -122,6 +123,8 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "MCP", "Postgres", "pgvector", "Docker", "Gemini API", "GitHub Actions"],
     repo: "https://github.com/ayush51/agent-gateway",
+    results: "/gateway",
+    resultsLabel: "Audit dashboard",
     glyph: "01",
     shotKind: "desktop",
     shots: [

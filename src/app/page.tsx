@@ -304,7 +304,7 @@ export default function Home() {
                       )}
                       {p.results && (
                         <a href={p.results} className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-soft">
-                          Test results {arrowIcon}
+                          {p.resultsLabel ?? "Test results"} {arrowIcon}
                         </a>
                       )}
                       {p.repo && (

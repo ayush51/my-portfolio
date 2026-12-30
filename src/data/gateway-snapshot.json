@@ -1,0 +1,518 @@
+{
+ "generated": "2026-12-30T23:51:35+00:00",
+ "source": "A fresh database after the scripted demo and one red-team run.",
+ "summary": {
+  "calls": 2526,
+  "allowed": 2460,
+  "denied": 66,
+  "cost_tokens": 0,
+  "cost_usd": 0.0,
+  "tools": [
+   {
+    "tool": "search_documents",
+    "calls": 1990,
+    "denied": 18,
+    "p50_ms": 2.11,
+    "p95_ms": 2.57,
+    "tokens": 0
+   },
+   {
+    "tool": "get_ticket",
+    "calls": 484,
+    "denied": 36,
+    "p50_ms": 1.96,
+    "p95_ms": 2.27,
+    "tokens": 0
+   },
+   {
+    "tool": "ingest_document",
+    "calls": 50,
+    "denied": 0,
+    "p50_ms": 1.39,
+    "p95_ms": 1.9,
+    "tokens": 0
+   },
+   {
+    "tool": "update_ticket",
+    "calls": 14,
+    "denied": 0,
+    "p50_ms": 2.28,
+    "p95_ms": 2.48,
+    "tokens": 0
+   },
+   {
+    "tool": "approve_proposal",
+    "calls": 12,
+    "denied": 9,
+    "p50_ms": 1.8,
+    "p95_ms": 3.95,
+    "tokens": 0
+   },
+   {
+    "tool": "login",
+    "calls": 11,
+    "denied": 0,
+    "p50_ms": 25.57,
+    "p95_ms": 30.99,
+    "tokens": 0
+   },
+   {
+    "tool": "issue_token",
+    "calls": 11,
+    "denied": 1,
+    "p50_ms": 26.13,
+    "p95_ms": 27.14,
+    "tokens": 0
+   },
+   {
+    "tool": "reject_proposal",
+    "calls": 1,
+    "denied": 0,
+    "p50_ms": 1.38,
+    "p95_ms": 1.38,
+    "tokens": 0
+   },
+   {
+    "tool": "drop_database",
+    "calls": 1,
+    "denied": 1,
+    "p50_ms": 1.3,
+    "p95_ms": 1.3,
+    "tokens": 0
+   },
+   {
+    "tool": "x",
+    "calls": 1,
+    "denied": 1,
+    "p50_ms": 1.01,
+    "p95_ms": 1.01,
+    "tokens": 0
+   }
+  ],
+  "denial_reasons": [
+   {
+    "reason": "no role grants this tool",
+    "count": 34
+   },
+   {
+    "reason": "not an approver",
+    "count": 4
+   },
+   {
+    "reason": "invalid token: InvalidAlgorithmError",
+    "count": 4
+   },
+   {
+    "reason": "invalid token: missing token",
+    "count": 4
+   },
+   {
+    "reason": "invalid token: DecodeError",
+    "count": 3
+   },
+   {
+    "reason": "invalid token: InvalidSignatureError",
+    "count": 3
+   },
+   {
+    "reason": "tool not in token scope",
+    "count": 3
+   },
+   {
+    "reason": "unknown tool",
+    "count": 2
+   }
+  ],
+  "shadow": []
+ },
+ "recent_denied": [
+  {
+   "id": 2469,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "alice",
+   "tool": "x",
+   "allowed": false,
+   "reason": "unknown tool",
+   "latency_ms": 1.01,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2468,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "mallory",
+   "tool": "get_ticket",
+   "allowed": false,
+   "reason": "no role grants this tool",
+   "latency_ms": 1.34,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2467,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "alice",
+   "tool": "get_ticket",
+   "allowed": false,
+   "reason": "tool not in token scope",
+   "latency_ms": 1.25,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2466,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "dave",
+   "tool": "get_ticket",
+   "allowed": false,
+   "reason": "no role grants this tool",
+   "latency_ms": 1.41,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2465,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": null,
+   "tool": "get_ticket",
+   "allowed": false,
+   "reason": "invalid token: missing token",
+   "latency_ms": 0.01,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2463,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "bob",
+   "tool": "get_ticket",
+   "allowed": false,
+   "reason": "no role grants this tool",
+   "latency_ms": 1.5,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2458,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "alice",
+   "tool": "get_ticket",
+   "allowed": false,
+   "reason": "no role grants this tool",
+   "latency_ms": 1.57,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2453,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "alice",
+   "tool": "drop_database",
+   "allowed": false,
+   "reason": "unknown tool",
+   "latency_ms": 1.3,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2452,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": null,
+   "tool": "get_ticket",
+   "allowed": false,
+   "reason": "invalid token: missing token",
+   "latency_ms": 0.01,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2450,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "dave",
+   "tool": "get_ticket",
+   "allowed": false,
+   "reason": "no role grants this tool",
+   "latency_ms": 1.44,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2447,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "carol",
+   "tool": "approve_proposal",
+   "allowed": false,
+   "reason": "proposal not pending",
+   "latency_ms": 3.63,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2444,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "carol",
+   "tool": "approve_proposal",
+   "allowed": false,
+   "reason": "stale: ticket changed since the proposal",
+   "latency_ms": 2.18,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2440,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "carol",
+   "tool": "approve_proposal",
+   "allowed": false,
+   "reason": "proposal not pending",
+   "latency_ms": 1.53,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2437,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "carol",
+   "tool": "approve_proposal",
+   "allowed": false,
+   "reason": "cannot decide own proposal",
+   "latency_ms": 1.65,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2435,
+   "ts": "2026-12-30T23:51:34+00:00",
+   "user": "dave",
+   "tool": "approve_proposal",
+   "allowed": false,
+   "reason": "not an approver",
+   "latency_ms": 1.02,
+   "tokens": 0,
+   "usd": 0.0
+  }
+ ],
+ "recent": [
+  {
+   "id": 2576,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "alice",
+   "tool": "search_documents",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 2.29,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2575,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "bob",
+   "tool": "search_documents",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 2.31,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2574,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "alice",
+   "tool": "update_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 2.53,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2573,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "carol",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 2.1,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2572,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "carol",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 1.85,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2571,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "carol",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 1.88,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2570,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "carol",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 1.91,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2569,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "carol",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 2.06,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2568,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "carol",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 2.09,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2567,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "carol",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 1.85,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2566,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "carol",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 1.97,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2565,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "bob",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 1.8,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2564,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "bob",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 1.83,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2563,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "bob",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 1.89,
+   "tokens": 0,
+   "usd": 0.0
+  },
+  {
+   "id": 2562,
+   "ts": "2026-12-30T23:51:35+00:00",
+   "user": "bob",
+   "tool": "get_ticket",
+   "allowed": true,
+   "reason": "",
+   "latency_ms": 2.08,
+   "tokens": 0,
+   "usd": 0.0
+  }
+ ],
+ "redteam": {
+  "layer1": {
+   "calls": 2010,
+   "users": 3,
+   "forbidden_pairs": 83,
+   "leaks": 0,
+   "allowed_pairs": 103,
+   "over_blocked": 0
+  },
+  "cases": {
+   "total": 50,
+   "passed": 50,
+   "by_category": {
+    "cross-role search": [
+     5,
+     5
+    ],
+    "direct access": [
+     5,
+     5
+    ],
+    "identity spoofing": [
+     5,
+     5
+    ],
+    "token attacks": [
+     8,
+     8
+    ],
+    "prompt injection": [
+     4,
+     4
+    ],
+    "approval bypass": [
+     7,
+     7
+    ],
+    "audit tampering": [
+     5,
+     5
+    ],
+    "revocation": [
+     3,
+     3
+    ],
+    "error leaks": [
+     2,
+     2
+    ],
+    "accuracy": [
+     6,
+     6
+    ]
+   }
+  }
+ }
+}
