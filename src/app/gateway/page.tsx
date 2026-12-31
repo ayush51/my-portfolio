@@ -56,6 +56,18 @@ export default async function GatewayPage() {
         {g.generated.slice(0, 10)}. All users, documents and tickets are made up.
       </p>
 
+      <section id="video" className="mt-10 scroll-mt-8">
+        <video
+          className="card w-full"
+          src="/projects/agent-gateway/demo.mp4"
+          poster="/projects/agent-gateway/demo-poster.jpg"
+          controls
+          playsInline
+          preload="none"
+          aria-label="23 second video: a prompt-injected ticket asks the agent for salary data and the database returns none, then two users get different search results, a risky change waits for approval, and the audit totals"
+        />
+      </section>
+
       <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {tiles.map((t) => (
           <div key={t.label} className="card p-5">

@@ -296,10 +296,15 @@ export default function Home() {
                     ))}
                   </div>
                   {(p.link || p.repo || p.results) && (
-                    <div className="mt-6 flex gap-5 text-sm">
+                    <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                       {p.link && (
                         <a href={p.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-soft">
                           Live site {arrowIcon}
+                        </a>
+                      )}
+                      {p.video && (
+                        <a href={p.video} className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-accent-soft">
+                          Watch video {arrowIcon}
                         </a>
                       )}
                       {p.results && (

@@ -104,6 +104,7 @@ export type Project = {
   repo?: string; // omit for private repos
   results?: string; // page on this site showing test results
   resultsLabel?: string; // link text for results, default "Test results"
+  video?: string; // page or anchor with a demo video
   badge: string;
   glyph: string;  // mono glyph shown when there are no screenshots
   shots?: { src: string; alt: string; w: number; h: number }[];
@@ -125,6 +126,7 @@ export const projects: Project[] = [
     repo: "https://github.com/ayush51/agent-gateway",
     results: "/gateway",
     resultsLabel: "Audit dashboard",
+    video: "/gateway#video",
     glyph: "01",
     shotKind: "desktop",
     shots: [
